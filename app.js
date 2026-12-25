@@ -3,18 +3,6 @@
 (function () {
   const works = window.PORTFOLIO_WORKS || [];
 
-  /* Retro Visitor Counter */
-  const counterEl = document.getElementById('hit-counter');
-  if (counterEl) {
-    let visits = 428;
-    try {
-      const saved = parseInt(localStorage.getItem('sadirov_hits') || '427', 10);
-      visits = isNaN(saved) ? 428 : saved + 1;
-      localStorage.setItem('sadirov_hits', String(visits));
-    } catch (_) {}
-    counterEl.textContent = String(visits).padStart(6, '0');
-  }
-
   function escapeHtml(s) {
     return String(s || '')
       .replace(/&/g, '&amp;')
