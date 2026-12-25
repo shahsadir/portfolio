@@ -5,151 +5,134 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Садиров Шахрияр — Абай атындағы ҚазҰПУ, 6B01515 – География, 2-курс. «Ақпараттық технологиялар және жасанды интеллект» пәнінің электрондық портфолиосы.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <title>САДИРОВ ШАХРИЯР — Электрондық портфолио (ҚазҰПУ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Садиров Шахрияр — Электрондық портфолио (ҚазҰПУ)</title>
   <link rel="stylesheet" href="styles.css">
   <script src="data/works-data.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
-<div class="portal-shell" id="top">
-  <!-- HEADER BANNER -->
-  <header class="portal-header">
-    <div class="portal-header-inner">
-      <div class="portal-brand">
-        <div class="portal-crest" aria-hidden="true">СШ</div>
-        <div>
-          <h1 class="portal-title">САДИРОВ ШАХРИЯР</h1>
-          <p class="portal-subtitle">«Ақпараттық технологиялар және жасанды интеллект» пәнінің электрондық портфолиосы</p>
+<body id="top">
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">СШ</span>
+      <span>Садиров Шахрияр</span>
+    </a>
+    <nav class="nav-links" aria-label="Негізгі бөлімдер">
+      <a href="#featured">Интерактив</a>
+      <a href="#works">1–15 апта</a>
+      <a href="#about">Студент туралы</a>
+    </nav>
+    <div class="nav-meta">
+      <a class="nav-gh" href="https://github.com/shahsadir/portfolio" target="_blank" rel="noopener">GitHub &nearr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">Абай атындағы ҚазҰПУ &middot; 6B01515 &middot; 2026</div>
+        <h1 class="hero-title">Садиров Шахрияр</h1>
+        <p class="hero-lead">«Ақпараттық технологиялар және жасанды интеллект» пәні бойынша 1–15 оқу апталарында орындалған барлық <strong>21 практикалық және өзіндік жұмыстың</strong> заманауи электрондық архиві.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#works">21 жұмысты қарау &darr;</a>
+          <a class="btn-secondary" href="demos/powerbi-dashboard.html">Power BI дашборды &rarr;</a>
         </div>
       </div>
-      <div class="portal-year">2026 оқу жылы</div>
-    </div>
-  </header>
 
-  <!-- HORIZONTAL TABS BAR -->
-  <nav class="portal-tabs" aria-label="Негізгі бөлімдер">
-    <div class="tabs-list">
-      <a class="tab-link active" href="#top">Басты бет</a>
-      <a class="tab-link" href="#featured">Интерактив</a>
-      <a class="tab-link" href="#works">1–15 апта кестесі</a>
-      <a class="tab-link" href="#about">Студент туралы</a>
-    </div>
-    <span class="tabs-meta">6B01515 – География · <a href="https://github.com/shahsadir/portfolio" target="_blank" rel="noopener">GitHub</a></span>
-  </nav>
-
-  <!-- 2-COLUMN CLASSIC PORTAL -->
-  <div class="portal-body">
-    <!-- LEFT SIDEBAR -->
-    <aside class="portal-side" aria-label="Бүйірлік мәзір">
-      <div class="side-box">
-        <div class="side-box-title">Навигация</div>
-        <ul class="side-links">
-          <li><a href="#top">&raquo; Басты бет</a></li>
-          <li><a href="#featured">&raquo; Интерактивті жобалар</a></li>
-          <li><a href="#works">&raquo; 1–15 апта кестесі</a></li>
-          <li><a href="#about">&raquo; Студент туралы</a></li>
-        </ul>
-      </div>
-
-      <div class="side-box">
-        <div class="side-box-title">Жылдам сілтемелер</div>
-        <ul class="side-links">
-          <li><a href="demos/powerbi-dashboard.html">&raquo; Power BI дашборд (14.1)</a></li>
-          <li><a href="demos/kryptel-demo.html">&raquo; Kryptel шифрлау (10.1)</a></li>
-          <li><a href="presentation.html">&raquo; HTML/CSS слайд (12.1)</a></li>
-          <li><a href="essay.html">&raquo; ЖИ этикасы — Эссе (13.2)</a></li>
-        </ul>
-      </div>
-
-      <div class="side-box">
-        <div class="side-box-title">Академиялық деректер</div>
-        <dl class="side-kv">
-          <dt>Студент:</dt>
-          <dd>Садиров Шахрияр</dd>
-          <dt>Университет:</dt>
-          <dd>Абай атындағы ҚазҰПУ</dd>
-          <dt>Мамандық:</dt>
-          <dd>6B01515 – География (B014)</dd>
-          <dt>Курс / топ:</dt>
+      <aside class="index-card" aria-label="Академиялық индекс">
+        <div class="index-card-top">
+          <span>ҚАЗҰПУ // 2026</span>
+          <span class="index-dot">● LIVE</span>
+        </div>
+        <div class="index-stats">
+          <div class="index-stat"><strong>15</strong><span>апта</span></div>
+          <div class="index-stat"><strong>21</strong><span>жұмыс</span></div>
+          <div class="index-stat"><strong>4</strong><span>топ</span></div>
+        </div>
+        <dl class="index-kv">
+          <dt>Бағдарлама</dt>
+          <dd>6B01515 – География</dd>
+          <dt>Курс / топ</dt>
           <dd>2-курс, География (IP) 4-топ</dd>
-          <dt>Оқытушы:</dt>
+          <dt>Модульдер</dt>
+          <dd>АБ1: 12 &middot; АБ2: 9</dd>
+          <dt>Оқытушы</dt>
           <dd>Байзакова Е.М.</dd>
-          <dt>Орындалғаны:</dt>
-          <dd>21 жұмыс (АБ1: 12, АБ2: 9)</dd>
         </dl>
-      </div>
-    </aside>
+      </aside>
+    </div>
+  </section>
 
-    <!-- MAIN CONTENT -->
-    <main class="portal-main">
-      <div class="notice-box">
-        <h2>Садиров Шахриярдың оқу портфолиосы</h2>
-        <p>Мұнда «Ақпараттық технологиялар және жасанды интеллект» пәні бойынша 1–15 оқу апталарында орындалған барлық <strong>21 практикалық және өзіндік жұмыс</strong> жинақталған.</p>
-        <p>Кез келген тапсырманы төмендегі кестеден <b>Қарау</b> батырмасы арқылы осы терезеде тексеруге, жеке бетте ашуға немесе бастапқы файлын (PDF, DOCX, XLSX, PPTX, PBIX) жүктеуге болады.</p>
-      </div>
-
-      <!-- INTERACTIVE PROJECTS 2x2 -->
-      <div class="sec-heading" id="featured">
-        <span>Интерактивті жобалар (браузерде ашылады)</span>
-        <small>4 жұмыс</small>
+  <!-- INTERACTIVE PROJECTS -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Интерактивті жобалар</h2>
+        <span class="section-count">4 жоба</span>
       </div>
       <div class="feat-grid">
-        <div class="feat-box">
-          <div class="feat-box-head"><span>14.1 · Дашборд</span><span>14-апта</span></div>
-          <div class="feat-box-body">
-            <div>
-              <h3>Power BI оқу үлгерімі</h3>
-              <p>240 студенттің бағалауы, факультет сүзгілері және тәуекел үлесі (14,17%) көрсетілген интерактивті есеп.</p>
-            </div>
-            <div class="feat-box-foot"><a href="demos/powerbi-dashboard.html">Дашбордты ашу &raquo;</a></div>
+        <a class="feat-card" href="demos/powerbi-dashboard.html">
+          <div class="feat-card-meta">
+            <span class="feat-code is-accent">14.1 · Дашборд</span>
+            <span class="feat-week">14-апта</span>
           </div>
-        </div>
+          <h3>Power BI оқу үлгерімі</h3>
+          <p>240 студенттің бағалауы, факультет сүзгілері және тәуекел үлесі (14,17%) көрсетілген интерактивті есеп.</p>
+          <span class="feat-link"><span>Дашбордты ашу</span><span>&rarr;</span></span>
+        </a>
 
-        <div class="feat-box">
-          <div class="feat-box-head"><span>10.1 · Симулятор</span><span>10-апта</span></div>
-          <div class="feat-box-body">
-            <div>
-              <h3>Kryptel шифрлау демосы</h3>
-              <p>Файлды құпиясөзбен AES-256 контейнеріне шифрлау және кері ашу үдерісінің көрнекі моделі.</p>
-            </div>
-            <div class="feat-box-foot"><a href="demos/kryptel-demo.html">Іске қосу &raquo;</a></div>
+        <a class="feat-card" href="demos/kryptel-demo.html">
+          <div class="feat-card-meta">
+            <span class="feat-code">10.1 · Симулятор</span>
+            <span class="feat-week">10-апта</span>
           </div>
-        </div>
+          <h3>Kryptel шифрлау демосы</h3>
+          <p>Файлды құпиясөзбен AES-256 контейнеріне шифрлау және кері ашу үдерісінің көрнекі моделі.</p>
+          <span class="feat-link"><span>Іске қосу</span><span>&rarr;</span></span>
+        </a>
 
-        <div class="feat-box">
-          <div class="feat-box-head"><span>12.1 · Презентация</span><span>12-апта</span></div>
-          <div class="feat-box-body">
-            <div>
-              <h3>HTML, CSS және GitHub</h3>
-              <p>10 слайдтық веб-презентация. Пернетақтадағы сол/оң батырмаларымен ауыстыруға болады.</p>
-            </div>
-            <div class="feat-box-foot"><a href="presentation.html">Слайдтарды қарау &raquo;</a></div>
+        <a class="feat-card" href="presentation.html">
+          <div class="feat-card-meta">
+            <span class="feat-code">12.1 · Презентация</span>
+            <span class="feat-week">12-апта</span>
           </div>
-        </div>
+          <h3>HTML, CSS және GitHub</h3>
+          <p>10 слайдтық веб-презентация. Пернетақтадағы сол/оң батырмаларымен ауыстыруға болады.</p>
+          <span class="feat-link"><span>Слайдтарды қарау</span><span>&rarr;</span></span>
+        </a>
 
-        <div class="feat-box">
-          <div class="feat-box-head"><span>13.2 · СӨЖ эссесі</span><span>13-апта</span></div>
-          <div class="feat-box-body">
-            <div>
-              <h3>ЖИ этикалық нормалары</h3>
-              <p>Мектепте жасанды интеллектіні сауатты қолдану туралы эссе және Word (.docx) құжаты.</p>
-            </div>
-            <div class="feat-box-foot"><a href="essay.html">Эссені оқу &raquo;</a></div>
+        <a class="feat-card" href="essay.html">
+          <div class="feat-card-meta">
+            <span class="feat-code">13.2 · СӨЖ эссесі</span>
+            <span class="feat-week">13-апта</span>
           </div>
-        </div>
+          <h3>ЖИ этикалық нормалары</h3>
+          <p>Мектепте жасанды интеллектіні сауатты қолдану туралы эссе және Word (.docx) құжаты.</p>
+          <span class="feat-link"><span>Эссені оқу</span><span>&rarr;</span></span>
+        </a>
       </div>
+    </div>
+  </section>
 
-      <!-- 1-15 WEEK TABLE -->
-      <div class="sec-heading" id="works">
-        <span>1–15 апталық оқу жұмыстарының кестесі</span>
-        <small>Барлығы: 21 тапсырма</small>
+  <!-- 1-15 WEEK REGISTRY -->
+  <section class="section" id="works">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">1–15 апталық оқу жұмыстары</h2>
+        <span class="section-count">Барлығы: 21</span>
       </div>
 
       <div class="filter-bar" role="region" aria-label="Сүзгілер">
         <div class="filter-row">
-          <label for="work-search">Іздеу:</label>
+          <label for="work-search">ІЗДЕУ:</label>
           <input id="work-search" type="search" placeholder="Excel, Cisco, Power BI, ЭЦҚ...">
-          <label for="week-select">Апта:</label>
+          <label for="week-select">АПТА:</label>
           <select id="week-select">
             <option value="">Барлық апта</option>
           </select>
@@ -167,61 +150,62 @@
       <p class="filter-status" id="filter-status">Көрсетіліп тұр: 21 / 21</p>
       <div id="works-mount"></div>
       <div class="empty-msg" id="empty-state" hidden>Бұл сұрау бойынша жұмыс табылмады. Сүзгіні тазартып көріңіз.</div>
+    </div>
+  </section>
 
-      <!-- ABOUT -->
-      <div class="sec-heading" id="about">
-        <span>Студент туралы</span>
-        <small>Қысқаша мәлімет</small>
+  <!-- ABOUT & SKILLS -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Студент туралы және дағдылар</h2>
+        <span class="section-count">4 бағыт</span>
       </div>
-      <div class="bio-text">
-        <p>Мен — <strong>Садиров Шахрияр</strong>, Абай атындағы Қазақ ұлттық педагогикалық университетінің Жаратылыстану және география факультетінде <strong>6B01515 – География</strong> (B014 География мұғалімдерін даярлау) бағдарламасы бойынша 2-курста оқимын.</p>
-        <p>Бұл сайт 15 апталық оқу бағдарламасын бір жинақы архив түрінде көрсету үшін HTML және CSS көмегімен жасалды. Іле Алатауы аймағындағы оқу тәжірибесінен бастап, деректерді талдау мен веб-беттеуге дейінгі жұмыстар төмендегі кестеде жүйеленген.</p>
-      </div>
+      <div class="about-grid">
+        <article class="bio-card">
+          <h3>Қысқаша мәлімет</h3>
+          <p>Мен — <strong>Садиров Шахрияр</strong>, Абай атындағы Қазақ ұлттық педагогикалық университетінің Жаратылыстану және география факультетінде <strong>6B01515 – География</strong> (B014 География мұғалімдерін даярлау) бағдарламасы бойынша 2-курста оқимын.</p>
+          <p>Бұл сайт 15 апталық оқу бағдарламасын бір жинақы архив түрінде көрсету үшін HTML, CSS және JavaScript көмегімен жасалды. Кез келген жұмысты <strong>Қарау</strong> батырмасы арқылы осы бетте тексеруге, жеке бетте ашуға немесе бастапқы файлын (PDF, DOCX, XLSX, PPTX, PBIX) жүктеуге болады.</p>
+        </article>
 
-      <div class="table-scroll bio-table-wrap">
-        <table class="retro-table">
-          <thead>
-            <tr>
-              <th>Бағыт</th>
-              <th>Меңгерілген дағдылар</th>
-              <th>Құралдар</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Деректер талдауы</strong></td>
-              <td>Кестелермен жұмыс, формулалар, сұрыптау, автосүзгі және дашборд</td>
-              <td class="mono">Excel, Power BI, DAX</td>
-            </tr>
-            <tr>
-              <td><strong>ЖИ құралдары</strong></td>
-              <td>Оқу материалдарын, тест пен промпт сценарийлерін әзірлеу</td>
-              <td class="mono">Gemini, NotebookLM, ChatGPT</td>
-            </tr>
-            <tr>
-              <td><strong>Желі және қауіпсіздік</strong></td>
-              <td>Жергілікті желі модельдеу, шифрлау, антивирустар және ЭЦҚ</td>
-              <td class="mono">Cisco PT, Kryptel, eGov.kz</td>
-            </tr>
-            <tr>
-              <td><strong>Веб-құрылым</strong></td>
-              <td>HTML беттеу, CSS стильдері, JavaScript және GitHub Pages</td>
-              <td class="mono">HTML5, CSS3, Git</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-label">01 // ANALYTICS</div>
+            <h4>Деректер талдауы</h4>
+            <p>Кестелермен жұмыс, формулалар, сұрыптау, автосүзгі және дашборд құрастыру.</p>
+            <span class="skill-tools">Excel, Power BI, DAX</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-label">02 // AI TOOLS</div>
+            <h4>ЖИ құралдары</h4>
+            <p>Оқу материалдарын, тест пен промпт сценарийлерін әзірлеу және тексеру.</p>
+            <span class="skill-tools">Gemini, NotebookLM, ChatGPT</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-label">03 // NETWORK</div>
+            <h4>Желі және қауіпсіздік</h4>
+            <p>Жергілікті желі модельдеу, шифрлау, антивирустар және ЭЦҚ қызметтері.</p>
+            <span class="skill-tools">Cisco PT, Kryptel, eGov.kz</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-label">04 // WEB</div>
+            <h4>Веб-құрылым</h4>
+            <p>HTML беттеу, CSS стильдері, JavaScript логикасы және GitHub Pages.</p>
+            <span class="skill-tools">HTML5, CSS3, Git</span>
+          </div>
+        </div>
       </div>
-    </main>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>&copy; 2026 <strong>Садиров Шахрияр</strong> &middot; Абай атындағы ҚазҰПУ &middot; 6B01515 – География</span>
+    <a href="#top">Жоғарыға &uarr;</a>
   </div>
+</footer>
 
-  <!-- FOOTER -->
-  <footer class="portal-footer">
-    <p>&copy; 2026 <strong>Садиров Шахрияр</strong> &middot; Абай атындағы ҚазҰПУ &middot; 6B01515 – География &middot; 2-курс, 4-топ</p>
-    <p>«Ақпараттық технологиялар және жасанды интеллект» (15.2 СӨЖ) &middot; <a href="#top">Жоғарыға &uarr;</a></p>
-  </footer>
-</div>
-
-<!-- CLASSIC WIN2000 POPUP DIALOG -->
+<!-- QUICK VIEW MODAL -->
 <div class="win-modal-backdrop" id="qv-modal" hidden role="dialog" aria-modal="true" aria-label="Жұмысты қарау">
   <div class="win-dialog">
     <div class="win-titlebar">

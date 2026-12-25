@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="12" fill="#14453d" stroke="#c9a24b" stroke-width="2.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="bold" fill="#faf8f3">СШ</text>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#141414"/>
+  <rect x="44" y="44" width="12" height="12" rx="2" fill="#e54d2e"/>
+  <text x="29" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#f6f3eb" letter-spacing="-0.5">СШ</text>
 </svg>

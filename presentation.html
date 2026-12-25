@@ -4,76 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <title>12.1 HTML, CSS және GitHub — Садиров Шахрияр</title>
   <style>
     .ppt-slide {
-      background: #faf8f3;
-      border: 1px solid #c8d2ce;
-      border-top: 4px solid #14453d;
+      background: #ffffff;
+      border: 1.5px solid #141414;
       border-radius: 6px;
-      min-height: 430px;
-      padding: 40px 46px;
+      box-shadow: 5px 5px 0 #141414;
+      min-height: 440px;
+      padding: 44px 48px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     .ppt-slide[hidden] { display: none; }
     .ppt-slide.cover {
-      background: linear-gradient(155deg, #1b564c 0%, #14453d 100%);
-      color: #ffffff;
-      border-top: 0;
-      border-bottom: 5px solid #c9a24b;
+      background: #141414;
+      color: #f6f3eb;
+      border-bottom: 6px solid #e54d2e;
+      box-shadow: 5px 5px 0 #e54d2e;
     }
     .ppt-kicker {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 11.5px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 600;
-      color: #1d5b50;
-      margin: 0 0 10px;
+      color: #e54d2e;
+      margin: 0 0 12px;
     }
-    .ppt-slide.cover .ppt-kicker { color: #f4e6c2; }
     .ppt-slide h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 28px;
-      font-weight: normal;
+      font-family: var(--sans);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       margin: 0 0 16px;
-      color: #14453d;
-      border-bottom: 2px solid #c9a24b;
-      padding-bottom: 8px;
+      color: #141414;
+      border-bottom: 2px solid #141414;
+      padding-bottom: 10px;
     }
     .ppt-slide.cover h2 {
-      font-size: 36px;
-      color: #ffffff;
-      border-bottom: 2px solid #c9a24b;
+      font-size: clamp(32px, 4.5vw, 44px);
+      color: #f6f3eb;
+      border-bottom: 2px solid #e54d2e;
     }
     .ppt-slide p.body {
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.65;
       white-space: pre-line;
       margin: 0;
-      color: #2f3842;
+      color: #45433e;
     }
-    .ppt-slide.cover p.sub { font-size: 17px; color: #dbe8e4; margin: 0 0 28px; }
-    .ppt-slide.cover p.author { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; color: #f4e6c2; white-space: pre-line; }
+    .ppt-slide.cover p.sub {
+      font-size: 18px;
+      color: #d7d2c5;
+      margin: 0 0 28px;
+    }
+    .ppt-slide.cover p.author {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #f6f3eb;
+      white-space: pre-line;
+      margin: 0;
+    }
     .ppt-slide pre {
-      background: #f1f3f6;
-      border: 1px solid #d5dce4;
+      background: #141414;
+      color: #f6f3eb;
       border-radius: 5px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       font-size: 13px;
-      margin-top: 16px;
+      margin: 18px 0 0;
       overflow-x: auto;
     }
     .ppt-accent {
-      margin-top: 18px;
-      background: #e9f1ef;
-      border-left: 4px solid #14453d;
-      border-radius: 0 4px 4px 0;
-      padding: 10px 14px;
-      font-size: 13.5px;
+      margin-top: 20px;
+      background: #fdece7;
+      border: 1.5px solid #e54d2e;
+      border-left: 5px solid #e54d2e;
+      border-radius: 5px;
+      padding: 12px 16px;
+      font-size: 14px;
       font-weight: 600;
-      color: #14453d;
+      color: #141414;
       white-space: pre-line;
     }
     .ppt-controls {
@@ -81,134 +95,135 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
-      background: #f7f8fa;
-      border: 1px solid #d5dce4;
+      margin-top: 18px;
+      background: #efece2;
+      border: 1.5px solid #141414;
       border-radius: 6px;
-      padding: 10px 14px;
+      box-shadow: 3px 3px 0 #141414;
+      padding: 12px 16px;
       flex-wrap: wrap;
     }
     @media (max-width: 640px) {
-      .ppt-slide { padding: 24px 20px; min-height: 320px; }
-      .ppt-slide h2, .ppt-slide.cover h2 { font-size: 22px; }
+      .ppt-slide { padding: 26px 20px; min-height: 340px; }
+      .ppt-slide h2, .ppt-slide.cover h2 { font-size: 24px; }
     }
   </style>
 </head>
 <body>
-<div class="portal-shell">
-  <header class="portal-header">
-    <div class="portal-header-inner">
-      <div class="portal-brand">
-        <div class="portal-crest" aria-hidden="true">СШ</div>
-        <div>
-          <h1 class="portal-title">HTML, CSS және GitHub</h1>
-          <p class="portal-subtitle">12.1 тапсырма · 10 слайдтық презентация · Садиров Шахрияр</p>
-        </div>
-      </div>
-      <div class="portal-year">12.1</div>
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">СШ</span>
+      <span>Садиров Шахрияр</span>
+    </a>
+    <div class="nav-meta">
+      <a class="nav-back" href="index.html#works">&larr; 21 жұмысқа оралу</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <div class="status-strip">
-    <a href="index.html#works">&laquo; Барлық жұмыстарға оралу</a>
-    <a href="files/12_1_HTML_CSS_GitHub.pptx" download>PowerPoint (.pptx) жүктеу</a>
+<main class="page-wrap">
+  <div class="page-nav-bar">
+    <a class="win-btn" href="index.html#works">&larr; Барлық жұмыстар</a>
+    <a class="win-btn active" href="files/12_1_HTML_CSS_GitHub.pptx" download>PowerPoint (.pptx) жүктеу</a>
   </div>
 
-  <main style="padding:16px">
-    <section class="ppt-slide cover">
-      <p class="ppt-kicker">12.1 ТАПСЫРМА · СЛАЙД 01 / 10</p>
-      <h2>HTML, CSS және GitHub</h2>
-      <p class="sub">Жеке веб-сайт жасау және электрондық портфолио</p>
-      <p class="author">Садиров Шахрияр
+  <section class="ppt-slide cover">
+    <p class="ppt-kicker">12.1 ТАПСЫРМА // СЛАЙД 01 / 10</p>
+    <h2>HTML, CSS және GitHub</h2>
+    <p class="sub">Жеке веб-сайт жасау және электрондық портфолио</p>
+    <p class="author">Садиров Шахрияр
 Абай атындағы ҚазҰПУ, 6B01515 – География · 2-курс, 4-топ
 2026 оқу жылы</p>
-    </section>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 02 / 10</p>
-      <h2>Портфолионың мақсаты</h2>
-      <p class="body">15 апта бойы орындалған барлық 21 оқу жұмысын бір веб-сайтқа жинақтау.
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 02 / 10</p>
+    <h2>Портфолионың мақсаты</h2>
+    <p class="body">15 апта бойы орындалған барлық 21 оқу жұмысын бір веб-сайтқа жинақтау.
 
 Оқытушыға презентация, Excel кестесі, Power BI дашборды және эссені бір сілтеме арқылы ұсыну.</p>
-      <p class="ppt-accent">Электрондық портфолио оқу нәтижесін жүйелі көрсетеді.</p>
-    </section>
+    <p class="ppt-accent">Электрондық портфолио оқу нәтижесін жүйелі көрсетеді.</p>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 03 / 10</p>
-      <h2>HTML — құрылым негізі</h2>
-      <p class="body">HTML веб-беттің мазмұны мен тақырыптарын, абзацтары мен кестелерін сипаттайды.</p>
-      <pre><code>&lt;h1&gt;Садиров Шахрияр — ҚазҰПУ&lt;/h1&gt;
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 03 / 10</p>
+    <h2>HTML — құрылым негізі</h2>
+    <p class="body">HTML веб-беттің мазмұны мен тақырыптарын, абзацтары мен кестелерін сипаттайды.</p>
+    <pre><code>&lt;h1&gt;Садиров Шахрияр — ҚазҰПУ&lt;/h1&gt;
 &lt;p&gt;6B01515 – География, 2-курс&lt;/p&gt;
 &lt;a href="essay.html"&gt;Эссені оқу&lt;/a&gt;</code></pre>
-    </section>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 04 / 10</p>
-      <h2>CSS — безендіру және стиль</h2>
-      <p class="body">CSS түс палитрасын, қаріпті, жақтауларды және мобильді экранға бейімделуді реттейді.</p>
-      <pre><code>.portal-body {
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 04 / 10</p>
+    <h2>CSS — безендіру және стиль</h2>
+    <p class="body">CSS түс палитрасын, қаріпті, жақтауларды және мобильді экранға бейімделуді реттейді.</p>
+    <pre><code>.hero-grid {
   display: grid;
-  grid-template-columns: 214px 1fr;
+  grid-template-columns: 1.3fr 0.7fr;
 }</code></pre>
-    </section>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 05 / 10</p>
-      <h2>Git және GitHub</h2>
-      <p class="body">Git файлдардағы өзгерістер тарихын сақтайды, ал GitHub жобаны интернетте орналастыруға мүмкіндік береді.</p>
-      <p class="ppt-accent">Репозиторий: https://github.com/shahsadir/portfolio</p>
-    </section>
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 05 / 10</p>
+    <h2>Git және GitHub</h2>
+    <p class="body">Git файлдардағы өзгерістер тарихын сақтайды, ал GitHub жобаны интернетте орналастыруға мүмкіндік береді.</p>
+    <p class="ppt-accent">Репозиторий: https://github.com/shahsadir/portfolio</p>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 06 / 10</p>
-      <h2>GitHub Pages арқылы жариялау</h2>
-      <p class="body">GitHub Pages статикалық HTML, CSS және JS файлдарын тегін HTTPS мекенжайында іске қосады.</p>
-      <p class="ppt-accent">Сайт мекенжайы: https://shahsadir.github.io/portfolio/</p>
-    </section>
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 06 / 10</p>
+    <h2>GitHub Pages арқылы жариялау</h2>
+    <p class="body">GitHub Pages статикалық HTML, CSS және JS файлдарын тегін HTTPS мекенжайында іске қосады.</p>
+    <p class="ppt-accent">Сайт мекенжайы: https://shahsadir.github.io/portfolio/</p>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 07 / 10</p>
-      <h2>Сайт бөлімдері</h2>
-      <p class="body">1. Интерактивті жобалар (Power BI, Kryptel, слайд, эссе).
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 07 / 10</p>
+    <h2>Сайт бөлімдері</h2>
+    <p class="body">1. Интерактивті жобалар (Power BI, Kryptel, слайд, эссе).
 2. 1–15 апталық оқу жұмыстарының кестесі (сүзгі және іздеу).
 3. Студент туралы қысқаша мәлімет және дағдылар.</p>
-      <p class="ppt-accent">index.html · styles.css · app.js · work.html · essay.html · files/</p>
-    </section>
+    <p class="ppt-accent">index.html · styles.css · app.js · work.html · essay.html · files/</p>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 08 / 10</p>
-      <h2>ЖИ этикалық нормалары (13.2)</h2>
-      <p class="body">Мектепте жасанды интеллект құралдарын қолданғанда академиялық адалдықты, деректерді тексеруді және авторлық құқықты сақтау қажет.</p>
-      <p class="ppt-accent">Онлайн оқу беті: essay.html · Word құжаты: 13_2_Esse_Sadirov_Shahriyar.docx</p>
-    </section>
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 08 / 10</p>
+    <h2>ЖИ этикалық нормалары (13.2)</h2>
+    <p class="body">Мектепте жасанды интеллект құралдарын қолданғанда академиялық адалдықты, деректерді тексеруді және авторлық құқықты сақтау қажет.</p>
+    <p class="ppt-accent">Онлайн оқу беті: essay.html · Word құжаты: 13_2_Esse_Sadirov_Shahriyar.docx</p>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 09 / 10</p>
-      <h2>Жұмысты жариялау қадамдары</h2>
-      <p class="body">1. HTML/CSS беттерін дайындау.
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 09 / 10</p>
+    <h2>Жұмысты жариялау қадамдары</h2>
+    <p class="body">1. HTML/CSS беттерін дайындау.
 2. Барлық 21 жұмыстың файлдарын қосу.
 3. Сілтемелерді тексеру.
 4. GitHub-қа жүктеп, Pages қызметін қосу.</p>
-    </section>
+  </section>
 
-    <section class="ppt-slide" hidden>
-      <p class="ppt-kicker">12.1 · СЛАЙД 10 / 10</p>
-      <h2>Қорытынды</h2>
-      <p class="body">HTML құрылым береді, CSS стильді анықтайды, ал GitHub Pages сайтты интернетте қолжетімді етеді.</p>
-      <p class="ppt-accent">Рахмет! · Садиров Шахрияр · ҚазҰПУ, 2026</p>
-    </section>
+  <section class="ppt-slide" hidden>
+    <p class="ppt-kicker">12.1 // СЛАЙД 10 / 10</p>
+    <h2>Қорытынды</h2>
+    <p class="body">HTML құрылым береді, CSS стильді анықтайды, ал GitHub Pages сайтты интернетте қолжетімді етеді.</p>
+    <p class="ppt-accent">Рахмет! · Садиров Шахрияр · ҚазҰПУ, 2026</p>
+  </section>
 
-    <div class="ppt-controls">
-      <button type="button" class="win-btn" id="prev">&laquo; Алдыңғы</button>
-      <span id="pos" class="mono">Слайд 1 / 10</span>
-      <button type="button" class="win-btn" id="next">Келесі &raquo;</button>
-    </div>
-  </main>
+  <div class="ppt-controls">
+    <button type="button" class="win-btn" id="prev">&larr; Алдыңғы</button>
+    <span id="pos" class="mono">Слайд 1 / 10</span>
+    <button type="button" class="win-btn" id="next">Келесі &rarr;</button>
+  </div>
+</main>
 
-  <footer class="portal-footer">
-    <p>Пернетақтадағы &larr; және &rarr; батырмаларымен ауыстыруға болады &middot; &copy; 2026 Садиров Шахрияр</p>
-  </footer>
-</div>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>Пернетақтадағы &larr; және &rarr; батырмаларымен ауыстыруға болады</span>
+    <span>&copy; 2026 <strong>Садиров Шахрияр</strong></span>
+  </div>
+</footer>
 
 <script>
 (function () {

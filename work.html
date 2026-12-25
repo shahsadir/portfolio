@@ -4,66 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Оқу жұмысы — Садиров Шахрияр</title>
   <link rel="stylesheet" href="styles.css">
   <script src="data/works-data.js"></script>
 </head>
 <body>
-<div class="portal-shell">
-  <header class="portal-header">
-    <div class="portal-header-inner">
-      <div class="portal-brand">
-        <div class="portal-crest" aria-hidden="true">СШ</div>
-        <div>
-          <h1 class="portal-title" id="w-title">Жүктелуде...</h1>
-          <p class="portal-subtitle" id="w-subtitle">Садиров Шахрияр · Электрондық портфолио</p>
-        </div>
-      </div>
-      <div class="portal-year" id="w-code">0.0</div>
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">СШ</span>
+      <span>Садиров Шахрияр</span>
+    </a>
+    <div class="nav-meta">
+      <a class="nav-back" href="index.html#works">&larr; 21 жұмысқа оралу</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <div class="status-strip">
-    <a href="index.html#works">&laquo; Барлық 21 жұмысқа оралу</a>
-    <span>
-      <a id="prev-work" href="#" hidden>&laquo; Алдыңғы</a>
-      <span id="work-pos" class="mono" style="margin:0 8px"></span>
-      <a id="next-work" href="#" hidden>Келесі &raquo;</a>
+<main class="page-wrap">
+  <div class="page-nav-bar">
+    <a class="win-btn" href="index.html#works">&larr; Барлық 21 жұмыс</a>
+    <span class="page-nav-pager">
+      <a class="win-btn" id="prev-work" href="#" hidden>&larr; Алдыңғы</a>
+      <span id="work-pos" class="mono"></span>
+      <a class="win-btn" id="next-work" href="#" hidden>Келесі &rarr;</a>
     </span>
   </div>
 
-  <main style="padding:16px">
-    <div class="notice-box" style="background:#f4f7fb;border-color:#7f9db9">
-      <p><strong>Орындаған:</strong> Садиров Шахрияр &nbsp;|&nbsp; <strong>Мамандық:</strong> 6B01515 – География, 2-курс, 4-топ &nbsp;|&nbsp; <strong>Оқытушы:</strong> Байзакова Е.М. (2026)</p>
-      <p id="w-meta-line" style="margin-top:4px"></p>
-      <div id="w-actions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+  <section class="page-hero">
+    <div class="page-hero-top">
+      <div>
+        <h1 id="w-title">Жүктелуде...</h1>
+        <p class="page-hero-sub" id="w-subtitle">Садиров Шахрияр · Электрондық портфолио</p>
+      </div>
+      <span class="page-code-pill" id="w-code">0.0</span>
     </div>
+    <div class="page-meta-row">
+      <span>Орындаған: <strong>Садиров Шахрияр</strong></span>
+      <span>6B01515 – География, 2-курс, 4-топ</span>
+      <span>Оқытушы: Байзакова Е.М. (2026)</span>
+      <span id="w-meta-line"></span>
+    </div>
+    <div class="page-actions" id="w-actions"></div>
+  </section>
 
-    <section class="slide-box" id="slide-viewer" hidden>
-      <div class="slide-box-head">
-        <span>Презентация слайдтары</span>
-        <span>
-          <span id="sv-counter" class="mono" style="margin-right:8px">1 / 1</span>
-          <button type="button" class="win-btn" id="sv-zoom">Үлкейту</button>
-        </span>
-      </div>
-      <div class="slide-stage">
-        <img id="sv-img" src="" alt="Слайд">
-      </div>
-      <div class="slide-controls">
-        <button type="button" class="win-btn" id="sv-prev">&laquo; Алдыңғы</button>
-        <button type="button" class="win-btn" id="sv-next">Келесі &raquo;</button>
-      </div>
-      <div class="slide-thumbs" id="sv-thumbs"></div>
-    </section>
+  <section class="slide-box" id="slide-viewer" hidden>
+    <div class="slide-box-head">
+      <span>Презентация слайдтары</span>
+      <span>
+        <span id="sv-counter" class="mono" style="margin-right:8px">1 / 1</span>
+        <button type="button" class="win-btn" id="sv-zoom">Үлкейту</button>
+      </span>
+    </div>
+    <div class="slide-stage">
+      <img id="sv-img" src="" alt="Слайд">
+    </div>
+    <div class="slide-controls">
+      <button type="button" class="win-btn" id="sv-prev">&larr; Алдыңғы</button>
+      <button type="button" class="win-btn" id="sv-next">Келесі &rarr;</button>
+    </div>
+    <div class="slide-thumbs" id="sv-thumbs"></div>
+  </section>
 
-    <article id="w-body"></article>
-  </main>
+  <article id="w-body"></article>
+</main>
 
-  <footer class="portal-footer">
-    <p>&copy; 2026 Садиров Шахрияр &middot; Абай атындағы ҚазҰПУ &middot; <a href="index.html#works">Басты бетке оралу</a></p>
-  </footer>
-</div>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>&copy; 2026 <strong>Садиров Шахрияр</strong> &middot; Абай атындағы ҚазҰПУ</span>
+    <a href="index.html#works">Басты бетке оралу &rarr;</a>
+  </div>
+</footer>
 
 <div class="lightbox" id="sv-lightbox" hidden role="dialog" aria-modal="true" aria-label="Үлкейтілген слайд">
   <button type="button" class="win-btn lightbox-close" id="lb-close">Жабу [X]</button>
@@ -90,13 +104,13 @@
   const pageFor = (w) => w.id === '12.1' ? 'presentation.html' : (w.id === '13.2' ? 'essay.html' : 'work.html?id=' + encodeURIComponent(w.id));
   const prevA = document.getElementById('prev-work');
   const nextA = document.getElementById('next-work');
-  if (idx > 0) { prevA.href = pageFor(works[idx - 1]); prevA.textContent = '« ' + works[idx - 1].id; prevA.hidden = false; }
-  if (idx < works.length - 1) { nextA.href = pageFor(works[idx + 1]); nextA.textContent = works[idx + 1].id + ' »'; nextA.hidden = false; }
+  if (idx > 0) { prevA.href = pageFor(works[idx - 1]); prevA.textContent = '← ' + works[idx - 1].id; prevA.hidden = false; }
+  if (idx < works.length - 1) { nextA.href = pageFor(works[idx + 1]); nextA.textContent = works[idx + 1].id + ' →'; nextA.hidden = false; }
 
   const act = document.getElementById('w-actions');
   if (work.demoLink) {
     const a = document.createElement('a');
-    a.className = 'win-btn';
+    a.className = 'win-btn active';
     a.href = work.demoLink.href;
     if (work.demoLink.external) { a.target = '_blank'; a.rel = 'noopener'; }
     a.textContent = work.demoLink.label.replace(' ↗', '');
