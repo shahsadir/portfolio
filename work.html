@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Оқу жұмысы — Садиров Шахрияр</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/works-data.js"></script>
+</head>
+<body>
+<div class="portal-shell">
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <div class="portal-brand">
+        <div class="portal-crest" aria-hidden="true">СШ</div>
+        <div>
+          <h1 class="portal-title" id="w-title">Жүктелуде...</h1>
+          <p class="portal-subtitle" id="w-subtitle">Садиров Шахрияр · Электрондық портфолио</p>
+        </div>
+      </div>
+      <div class="portal-year" id="w-code">0.0</div>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <a href="index.html#works">&laquo; Барлық 21 жұмысқа оралу</a>
+    <span>
+      <a id="prev-work" href="#" hidden>&laquo; Алдыңғы</a>
+      <span id="work-pos" class="mono" style="margin:0 8px"></span>
+      <a id="next-work" href="#" hidden>Келесі &raquo;</a>
+    </span>
+  </div>
+
+  <main style="padding:16px">
+    <div class="notice-box" style="background:#f4f7fb;border-color:#7f9db9">
+      <p><strong>Орындаған:</strong> Садиров Шахрияр &nbsp;|&nbsp; <strong>Мамандық:</strong> 6B01515 – География, 2-курс, 4-топ &nbsp;|&nbsp; <strong>Оқытушы:</strong> Байзакова Е.М. (2026)</p>
+      <p id="w-meta-line" style="margin-top:4px"></p>
+      <div id="w-actions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+    </div>
+
+    <section class="slide-box" id="slide-viewer" hidden>
+      <div class="slide-box-head">
+        <span>Презентация слайдтары</span>
+        <span>
+          <span id="sv-counter" class="mono" style="margin-right:8px">1 / 1</span>
+          <button type="button" class="win-btn" id="sv-zoom">Үлкейту</button>
+        </span>
+      </div>
+      <div class="slide-stage">
+        <img id="sv-img" src="" alt="Слайд">
+      </div>
+      <div class="slide-controls">
+        <button type="button" class="win-btn" id="sv-prev">&laquo; Алдыңғы</button>
+        <button type="button" class="win-btn" id="sv-next">Келесі &raquo;</button>
+      </div>
+      <div class="slide-thumbs" id="sv-thumbs"></div>
+    </section>
+
+    <article id="w-body"></article>
+  </main>
+
+  <footer class="portal-footer">
+    <p>&copy; 2026 Садиров Шахрияр &middot; Абай атындағы ҚазҰПУ &middot; <a href="index.html#works">Басты бетке оралу</a></p>
+  </footer>
+</div>
+
+<div class="lightbox" id="sv-lightbox" hidden role="dialog" aria-modal="true" aria-label="Үлкейтілген слайд">
+  <button type="button" class="win-btn lightbox-close" id="lb-close">Жабу [X]</button>
+  <img id="lb-img" src="" alt="Үлкейтілген слайд">
+</div>
+
+<script>
+'use strict';
+(function () {
+  const works = window.PORTFOLIO_WORKS || [];
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || '1.1';
+  const idx = Math.max(0, works.findIndex(w => w.id === id));
+  const work = works[idx];
+  if (!work) return;
+
+  document.title = work.id + ' ' + work.title + ' — Садиров Шахрияр';
+  document.getElementById('w-code').textContent = work.id;
+  document.getElementById('w-title').textContent = work.title;
+  document.getElementById('w-subtitle').textContent = work.subtitle;
+  document.getElementById('w-meta-line').textContent = work.kindLabel + ' · ' + work.week + '-апта · ' + (work.module === 'ab1' ? 'АБ1' : 'АБ2');
+
+  document.getElementById('work-pos').textContent = (idx + 1) + ' / ' + works.length;
+  const pageFor = (w) => w.id === '12.1' ? 'presentation.html' : (w.id === '13.2' ? 'essay.html' : 'work.html?id=' + encodeURIComponent(w.id));
+  const prevA = document.getElementById('prev-work');
+  const nextA = document.getElementById('next-work');
+  if (idx > 0) { prevA.href = pageFor(works[idx - 1]); prevA.textContent = '« ' + works[idx - 1].id; prevA.hidden = false; }
+  if (idx < works.length - 1) { nextA.href = pageFor(works[idx + 1]); nextA.textContent = works[idx + 1].id + ' »'; nextA.hidden = false; }
+
+  const act = document.getElementById('w-actions');
+  if (work.demoLink) {
+    const a = document.createElement('a');
+    a.className = 'win-btn';
+    a.href = work.demoLink.href;
+    if (work.demoLink.external) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.textContent = work.demoLink.label.replace(' ↗', '');
+    act.appendChild(a);
+  }
+  (work.downloads || []).forEach(d => {
+    const a = document.createElement('a');
+    a.className = 'win-btn';
+    a.href = d.href;
+    if (d.external) { a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.setAttribute('download', ''); }
+    a.textContent = d.label.replace(' ↓', '');
+    act.appendChild(a);
+  });
+  const printBtn = document.createElement('button');
+  printBtn.type = 'button';
+  printBtn.className = 'win-btn';
+  printBtn.textContent = 'Басып шығару';
+  printBtn.addEventListener('click', () => window.print());
+  act.appendChild(printBtn);
+
+  if (work.slides && work.slides.length) {
+    const sv = document.getElementById('slide-viewer');
+    sv.hidden = false;
+    let cur = 0;
+    const img = document.getElementById('sv-img');
+    const counter = document.getElementById('sv-counter');
+    const prevBtn = document.getElementById('sv-prev');
+    const nextBtn = document.getElementById('sv-next');
+    const thumbs = document.getElementById('sv-thumbs');
+    const lb = document.getElementById('sv-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbClose = document.getElementById('lb-close');
+    const zoomBtn = document.getElementById('sv-zoom');
+
+    work.slides.forEach((src, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sv-thumb';
+      b.setAttribute('aria-label', (i + 1) + '-слайд');
+      const tImg = document.createElement('img');
+      tImg.src = src;
+      tImg.alt = 'Слайд ' + (i + 1);
+      tImg.loading = 'lazy';
+      b.appendChild(tImg);
+      b.addEventListener('click', () => showSlide(i));
+      thumbs.appendChild(b);
+    });
+
+    function showSlide(n) {
+      cur = Math.max(0, Math.min(work.slides.length - 1, n));
+      img.src = work.slides[cur];
+      if (!lb.hidden) lbImg.src = work.slides[cur];
+      counter.textContent = (cur + 1) + ' / ' + work.slides.length;
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur === work.slides.length - 1;
+      [...thumbs.children].forEach((el, i) => el.classList.toggle('active', i === cur));
+    }
+    const openLb = () => { lbImg.src = work.slides[cur]; lb.hidden = false; };
+    const closeLb = () => { lb.hidden = true; };
+    prevBtn.addEventListener('click', () => showSlide(cur - 1));
+    nextBtn.addEventListener('click', () => showSlide(cur + 1));
+    img.addEventListener('click', openLb);
+    zoomBtn.addEventListener('click', openLb);
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') showSlide(cur + 1);
+      if (e.key === 'ArrowLeft') showSlide(cur - 1);
+      if (e.key === 'Escape' && !lb.hidden) closeLb();
+    });
+    showSlide(0);
+  }
+
+  document.getElementById('w-body').innerHTML = work.bodyHtml || '';
+
+  const dbDemo = document.getElementById('db-demo');
+  if (dbDemo) {
+    const baseData = [
+      { id: 1, name: 'Ақжан Серікұлы', cls: '8 «А»', subj: 'Информатика', score: 78 },
+      { id: 2, name: 'Меруерт Берікқызы', cls: '8 «Б»', subj: 'Математика', score: 92 },
+      { id: 3, name: 'Ернар Қайратұлы', cls: '8 «А»', subj: 'Информатика', score: 65 },
+      { id: 4, name: 'Айғаным Нұрланқызы', cls: '8 «В»', subj: 'Математика', score: 85 },
+      { id: 5, name: 'Данияр Талғатұлы', cls: '8 «Б»', subj: 'Информатика', score: 71 }
+    ];
+    const captions = {
+      'raw': 'Бастапқы кесте A1:E6 (5 оқушы, сүзгісіз)',
+      'score-asc': '«Алған балы» бойынша өсу ретімен (65 -> 92)',
+      'alpha': '«Оқушының аты-жөні» бойынша әліпби ретімен',
+      'multi': 'Сыныбы (А->Я), сосын Балы (кему)',
+      'filter-inf': 'Автосүзгі: Пәні = Информатика (3 жазба)'
+    };
+    const tbody = document.getElementById('db-tbody');
+    const cap = document.getElementById('db-caption');
+    const buttons = [...dbDemo.querySelectorAll('[data-db-mode]')];
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.dbMode;
+        let rows = baseData.map(r => ({ ...r }));
+        if (mode === 'score-asc') rows.sort((a, b) => a.score - b.score);
+        if (mode === 'alpha') rows.sort((a, b) => a.name.localeCompare(b.name, 'kk'));
+        if (mode === 'multi') rows.sort((a, b) => a.cls.localeCompare(b.cls, 'kk') || (b.score - a.score));
+        if (mode === 'filter-inf') rows = rows.filter(r => r.subj === 'Информатика');
+        tbody.innerHTML = rows.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + r.name + '</td><td>' + r.cls + '</td><td>' + r.subj + '</td><td>' + r.score + '</td></tr>').join('');
+        cap.textContent = captions[mode] || '';
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

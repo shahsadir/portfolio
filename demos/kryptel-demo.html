@@ -1,0 +1,224 @@
+<!doctype html><html lang="kk"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Садиров Шахрияр · 10.1 · Kryptel шифрлау демосы</title><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style id="portfolio-return-style">
+.pf-return-bar{background:#003366;color:#ffffff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:bold 12px/1.4 Verdana,Tahoma,Arial,sans-serif;border-bottom:3px solid #FFCC00;flex-wrap:wrap}
+.pf-return-bar a{color:#FFCC00;text-decoration:underline}
+.pf-return-bar a:hover{color:#fff;border-bottom-color:#fff}
+.pf-return-bar span{color:#E0E8F0;font-weight:normal;font-size:11px}
+@media print{.pf-return-bar{display:none!important}}
+</style>
+<div class="pf-return-bar"><a href="../index.html#works">&laquo; Портфолиоға оралу</a><span>Садиров Шахрияр · 10.1 · Kryptel шифрлау демосы</span></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a vertical 3-stage pipeline (files -> locked container -> restored files) with a live lock icon as the focal point */
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --fg:#14202e; --muted:#5b6b7c; --line:#d8e0ea;
+  --accent:#1457d6; --accent-soft:#e3ecfd; --accent-fg:#ffffff;
+  --ok:#14804a; --ok-soft:#dff4e8; --bad:#c0302a; --bad-soft:#fde6e4; --warn:#9a6a00; --warn-soft:#fff2d1;
+  --code:#0f1b2a; --code-fg:#9fe3b8;
+  --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c131c; --panel:#142030; --fg:#e6edf5; --muted:#98a9bb; --line:#26364a;
+  --accent:#6aa5ff; --accent-soft:#1b2d4b; --accent-fg:#071221;
+  --ok:#5fd08c; --ok-soft:#14301f; --bad:#ff8f86; --bad-soft:#3a1a19; --warn:#f0c15a; --warn-soft:#352a0e;
+  --code:#070d14; --code-fg:#8fe0ae; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c131c; --panel:#142030; --fg:#e6edf5; --muted:#98a9bb; --line:#26364a;
+  --accent:#6aa5ff; --accent-soft:#1b2d4b; --accent-fg:#071221;
+  --ok:#5fd08c; --ok-soft:#14301f; --bad:#ff8f86; --bad-soft:#3a1a19; --warn:#f0c15a; --warn-soft:#352a0e;
+  --code:#070d14; --code-fg:#8fe0ae; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55;
+  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:20px;margin:0;font-weight:800}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* hero */
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);padding:4px 10px;border-radius:99px}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:16px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;font-weight:600;min-width:84px;flex:1}
+.node svg{width:44px;height:44px}
+.arrow{color:var(--muted);font-size:22px;flex:0 0 auto}
+.k{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;border-radius:6px;padding:0 6px}
+
+/* steps */
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.step.locked{opacity:.55}
+.head{display:flex;align-items:center;gap:12px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-weight:800}
+.hint{font-size:14px;color:var(--muted)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+textarea,input[type=password],input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{font:inherit;font-size:14px;max-width:100%}
+.pwrow{display:flex;gap:8px}
+.pwrow input{flex:1;min-width:0}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--accent);color:var(--accent-fg);transition:transform .1s}
+button:active{transform:scale(.98)}
+button.ghost{background:var(--accent-soft);color:var(--accent)}
+button.big{width:100%;font-size:17px;padding:15px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-weight:600;overflow-wrap:anywhere}
+
+/* vault */
+.vault{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.vault svg{width:84px;height:84px;flex:0 0 auto}
+.vault .info{flex:1;min-width:200px}
+.hexbox{background:var(--code);color:var(--code-fg);font-family:var(--mono);font-size:12.5px;line-height:1.5;border-radius:10px;padding:12px;overflow:hidden;max-height:130px;overflow-wrap:anywhere;position:relative}
+.hexbox::after{content:"";position:absolute;inset:auto 0 0 0;height:36px;background:linear-gradient(transparent,var(--code))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fact{background:var(--bg);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.fact span{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+
+/* result banners */
+.banner{border-radius:12px;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.banner.ok{background:var(--ok-soft);color:var(--ok)}
+.banner.bad{background:var(--bad-soft);color:var(--bad)}
+.file{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.file .n{font-weight:700;overflow-wrap:anywhere} .file .s{font-size:13px;color:var(--muted)}
+.file pre{margin:8px 0 0;font-family:var(--mono);font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.shake{animation:none}button{transition:none}}
+</style>
+
+<main>
+  <header class="hero">
+    <span class="tag">Оқу демосы</span>
+    <h1>Kryptel қалай шифрлайды?</h1>
+    <p class="muted">Файлдар құпиясөзбен жабылып, бір қорғалған контейнерге салынады. Құпиясөзді білмейтін адам оны аша алмайды. Төмендегі 3 қадамды өзің орындап көр.</p>
+    <div class="flow" aria-label="Схема">
+      <div class="node">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8"/><path d="M18 24h13M18 31h13"/></svg>
+        Файлдар
+      </div>
+      <div class="arrow">→</div>
+      <div class="node">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="21" width="32" height="22" rx="4"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="32" r="3" fill="currentColor"/></svg>
+        <span><span class="k">AES-256</span> + құпиясөз</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 14l18-9 18 9v20L24 43 6 34z"/><path d="M6 14l18 9 18-9M24 23v20"/></svg>
+        Контейнер
+      </div>
+    </div>
+  </header>
+
+  <!-- STEP 1 -->
+  <section class="step" aria-labelledby="h1s">
+    <div class="head"><div class="num">1</div><div><h2 id="h1s">Файлдарды дайында</h2><p class="hint">Kryptel-де бұл «Encrypt» және «Add» батырмалары.</p></div></div>
+    <div>
+      <label for="note">Құпия мәтін (дайын мысал жазылған, өзгертуге болады)</label>
+      <textarea id="note">Бұл маңызды құжат. Оны тек құпиясөзі бар адам оқи алады.</textarea>
+    </div>
+    <div>
+      <label for="files">Қаласаң, өз файлыңды қос (шағын, 2 МБ-қа дейін)</label>
+      <input id="files" type="file" multiple>
+    </div>
+    <div>
+      <p class="hint" style="margin-bottom:6px">Контейнерге салынатындар:</p>
+      <div class="chips" id="filelist"></div>
+    </div>
+    <div>
+      <label for="pw1">Құпиясөз ойлап тап</label>
+      <div class="pwrow"><input id="pw1" type="password" value="Kryptel2026" autocomplete="off"><button class="ghost" id="show1" type="button">Көрсету</button></div>
+    </div>
+    <button class="big" id="enc" type="button">🔒 Шифрлау</button>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step locked" id="st2" aria-labelledby="h2s">
+    <div class="head"><div class="num">2</div><div><h2 id="h2s">Контейнер жасалды</h2><p class="hint">Файлдар қорғалған контейнердің ішінде.</p></div></div>
+    <div id="box2"><p class="muted">1-қадамды орындасаң, контейнер осында шығады.</p></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step locked" id="st3" aria-labelledby="h3s">
+    <div class="head"><div class="num">3</div><div><h2 id="h3s">Контейнерді ашып көр</h2><p class="hint">Kryptel-де бұл «Decrypt» батырмасы.</p></div></div>
+    <div>
+      <label for="pw2">Құпиясөзді енгіз</label>
+      <div class="pwrow"><input id="pw2" type="password" autocomplete="off" placeholder="Алдымен қате құпиясөзді енгізіп көр"><button class="ghost" id="show2" type="button">Көрсету</button></div>
+    </div>
+    <button class="big" id="dec" type="button">🔓 Шифрды ашу</button>
+    <div id="out" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+const enc=new TextEncoder(), dec=new TextDecoder();
+let container=null, picked=[];
+const $=id=>document.getElementById(id);
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const b64=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const kb=n=>n<1024?n+' Б':(n/1024).toFixed(1)+' КБ';
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const LOCKED='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="21" width="32" height="22" rx="4" fill="var(--accent-soft)"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="32" r="3" fill="currentColor"/></svg>';
+
+async function deriveKey(pw,salt){
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function toggle(btn,inp){btn.addEventListener('click',()=>{const s=inp.type==='password';inp.type=s?'text':'password';btn.textContent=s?'Жасыру':'Көрсету'})}
+toggle($('show1'),$('pw1')); toggle($('show2'),$('pw2'));
+
+function renderList(){
+  const items=[{name:'құпия_мәтін.txt',size:enc.encode($('note').value).length},...picked];
+  $('filelist').innerHTML=items.map(f=>`<span class="chip">📄 ${esc(f.name)} · ${kb(f.size)}</span>`).join('');
+}
+$('note').addEventListener('input',renderList); renderList();
+$('files').addEventListener('change',async e=>{
+  picked=[];
+  for(const f of e.target.files){ if(f.size>2*1024*1024) continue; picked.push({name:f.name,size:f.size,data:b64(await f.arrayBuffer())}); }
+  renderList();
+});
+
+$('enc').addEventListener('click',async()=>{
+  const pw=$('pw1').value;
+  if(!pw){$('pw1').focus();$('pw1').classList.add('shake');setTimeout(()=>$('pw1').classList.remove('shake'),400);return}
+  const noteBytes=enc.encode($('note').value);
+  const payload=JSON.stringify([{name:'құпия_мәтін.txt',size:noteBytes.length,data:b64(noteBytes)},...picked]);
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveKey(pw,salt);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(payload));
+  container={salt,iv,ct};
+  const n=1+picked.length;
+  $('box2').innerHTML=`
+    <div class="vault">${LOCKED}
+      <div class="info"><div class="banner ok">✓ ${n} файл қорғалған контейнерге салынды</div></div>
+    </div>
+    <p class="hint" style="margin:12px 0 6px">Контейнердің ішінде нақты осындай оқылмайтын деректер жатыр:</p>
+    <div class="hexbox">${hex(ct).slice(0,520)}</div>
+    <div class="facts" style="margin-top:12px">
+      <div class="fact"><b>Алгоритм</b><span>AES-256</span></div>
+      <div class="fact"><b>Көлемі</b><span>${kb(ct.byteLength)}</span></div>
+      <div class="fact"><b>Кілт</b><span>құпиясөзден жасалды</span></div>
+    </div>`;
+  $('st2').classList.remove('locked'); $('st3').classList.remove('locked');
+  $('out').innerHTML=''; $('st2').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+$('dec').addEventListener('click',async()=>{
+  if(!container) return;
+  try{
+    const key=await deriveKey($('pw2').value,container.salt);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:container.iv},key,container.ct);
+    const items=JSON.parse(dec.decode(pt));
+    $('out').innerHTML='<div class="banner ok">✓ Құпиясөз дұрыс. Файлдар қайтадан ашылды.</div>'+items.map(f=>{
+      const bytes=unb64(f.data);
+      const txt=/\.(txt|md|csv|json)$/i.test(f.name)?`<pre>${esc(dec.decode(bytes))}</pre>`:'';
+      return `<div class="file"><div class="n">📄 ${esc(f.name)}</div><div class="s">${kb(f.size)}</div>${txt}</div>`}).join('');
+  }catch(err){
+    $('out').innerHTML='<div class="banner bad shake">✕ Құпиясөз дұрыс емес. Контейнер ашылмады. Дерек қорғалған күйінде қалды.</div>';
+  }
+});
+</script>
+
+</body></html>
