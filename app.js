@@ -110,6 +110,9 @@
     });
   }
 
+  const SECRET_SEARCH_KEYS = ['1636', 'harvard', 'гарвард', 'phd', 'докторантура', 'құпия', 'rofl', 'порно'];
+  const DEFAULT_EMPTY_TEXT = 'Бұл сұрау бойынша жұмыс табылмады. Сүзгіні тазартып көріңіз.';
+
   function applyFilters() {
     if (!mount) return;
     const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
@@ -133,7 +136,16 @@
     if (statusEl) {
       statusEl.textContent = `Көрсетіліп тұр: ${shown} / ${rows.length}` + (curWeek ? ` (${curWeek}-апта)` : '');
     }
-    if (emptyEl) emptyEl.hidden = shown > 0;
+    if (emptyEl) {
+      emptyEl.hidden = shown > 0;
+      if (shown === 0 && q && SECRET_SEARCH_KEYS.some(k => q.includes(k))) {
+        emptyEl.innerHTML = 'Архивтен жасырын жазба табылды. <button type="button" class="win-btn active" id="open-secret-btn" style="margin-left:8px">Құпия досьені ашу</button>';
+        const secBtn = document.getElementById('open-secret-btn');
+        if (secBtn) secBtn.addEventListener('click', openRealCvModal);
+      } else {
+        emptyEl.textContent = DEFAULT_EMPTY_TEXT;
+      }
+    }
   }
 
   renderAll();
@@ -228,9 +240,138 @@
     document.body.style.overflow = '';
   }
 
+  function cleanSecretUrl() {
+    try {
+      const url = new URL(window.location.href);
+      let changed = false;
+      if (url.searchParams.get('cv') === 'real') {
+        url.searchParams.delete('cv');
+        changed = true;
+      }
+      if (url.hash === '#real') {
+        url.hash = '';
+        changed = true;
+      }
+      if (changed && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (_) {
+      // Ignore on restricted schemes (e.g., file://)
+    }
+  }
+
+  function openRealCvModal() {
+    if (!qvModal || !qvTitle || !qvBody) return;
+    qvTitle.textContent = 'CONFIDENTIAL // Садиров Шахрияр — Жасырын академиялық досье';
+    qvBody.innerHTML = `
+      <span class="secret-kicker">ҚҰПИЯ АРХИВ // ТЕК ҚАЗБАЛАҒАНДАРҒА</span>
+      <h2>Садиров Шахрияр — Толық резюме (v1636)</h2>
+      <p class="dialog-sub">Сырттай қарағанда — ҚазҰПУ 2-курс студенті. Шын мәніндегі академиялық өмірбаяны:</p>
+      <div class="table-wrap">
+        <table class="secret-table">
+          <thead>
+            <tr>
+              <th>Жыл</th>
+              <th>Мекеме</th>
+              <th>Ресми емес дерек</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>1636 ж.</strong></td>
+              <td>Гарвард университеті (Кембридж)</td>
+              <td>Негізін қалаушы (Co-founder). Алғашқы корпусты өзі жобалап, кейін Іле Алатауына жақын болу үшін Алматыға ауысқан.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>2024 ж.</strong></td>
+              <td>Халықаралық медиа-академия</td>
+              <td>Порнография саласы бойынша PhD докторантура (Қызыл диплом, Magna Cum Laude). Диссертация: «Сантехниктер мен пицца жеткізушілердің кеңістіктік-географиялық миграциясы және сюжеттік логиканың болмауы».</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>2025 ж.</strong></td>
+              <td>Нобель комитеті (Стокгольм)</td>
+              <td>Сыйлықтан өз еркімен бас тарту. Ресми себебі: «Сол күні 4.2 СӨЖ презентациясын тапсыру керек болды».</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>2026 ж.</strong></td>
+              <td>Абай атындағы ҚазҰПУ</td>
+              <td>6B01515 – География, 2-курс, 4-топ. Қазіргі ресми прикрытие (жасырын миссия).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="secret-footer-row">
+        <button type="button" class="win-btn active" id="qv-panic-close">Мұғалім келе жатыр — жабу [ESC]</button>
+        <span class="mono" style="font-size:11px;color:var(--muted)">URL: ?cv=real</span>
+      </div>
+    `;
+    const panicBtn = document.getElementById('qv-panic-close');
+    if (panicBtn) {
+      panicBtn.addEventListener('click', () => {
+        closeQv();
+        cleanSecretUrl();
+      });
+    }
+    qvModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  window.shakhRealCV = openRealCvModal;
+
+  try {
+    console.log(
+      '%cCONFIDENTIAL // Садиров Шахрияр',
+      'background:#141414;color:#e54d2e;padding:4px 8px;border-radius:3px;font-weight:700;font-family:monospace'
+    );
+    console.log(
+      '1636 — Harvard Co-founder | 2024 — PhD in Pornography (Magna Cum Laude)\nТолық досье: shakhRealCV() немесе ?cv=real ашып көр.'
+    );
+  } catch (_) {}
+
+  // Trigger 1: URL query or hash
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cv') === 'real' || window.location.hash === '#real') {
+      openRealCvModal();
+    }
+  } catch (_) {}
+
+  // Trigger 2: 5 rapid clicks on brand mark
+  const brandMark = document.querySelector('.brand-mark');
+  if (brandMark) {
+    let brandClicks = [];
+    brandMark.addEventListener('click', (e) => {
+      const now = Date.now();
+      brandClicks = brandClicks.filter(t => now - t <= 3000);
+      brandClicks.push(now);
+      if (brandClicks.length >= 5) {
+        e.preventDefault();
+        brandClicks = [];
+        openRealCvModal();
+      }
+    });
+  }
+
+  // Trigger 4: Keyboard buffer on page
+  let keyBuf = '';
+  const KEY_TRIGGERS = ['1636', 'harvard', 'rofl'];
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeQv();
+      return;
+    }
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    keyBuf = (keyBuf + e.key.toLowerCase()).slice(-12);
+    if (KEY_TRIGGERS.some(word => keyBuf.endsWith(word))) {
+      keyBuf = '';
+      openRealCvModal();
+    }
+  });
+
   if (qvClose) qvClose.addEventListener('click', closeQv);
   if (qvModal) qvModal.addEventListener('click', (e) => { if (e.target === qvModal) closeQv(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQv(); });
 
   function wireDbDemo(container) {
     const dbDemo = container.querySelector('#db-demo');
